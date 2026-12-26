@@ -1,7 +1,5 @@
 name: CI
 
-# Linux runners only: the jar builds here, then a headless client and a dedicated
-# server each load it with the mods it requires and nothing else.
 on:
   pull_request:
     branches: [main]
@@ -54,7 +52,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    # The HeadlessMC 2.10.0 image (https://hub.docker.com/r/3arthqu4ke/headlessmc) holds the launcher in /headlessmc.
     container:
       image: 3arthqu4ke/headlessmc:2.10.0@sha256:4886bc1bc2247dab7161eb6da8cbd74b7144a4cfd207fab574f1a561f674a09b
     defaults:
@@ -123,7 +120,6 @@ jobs:
             'hmc.exit.on.failed.command=true' \
             'hmc.jvmargs=-Xmx3G -Dmixin.debug.verify=true -Dmixin.debug.export=true -DMcRuntimeGameTest=false' \
             > HeadlessMC/config.properties
-      # The jar is in the mods folder before the client starts, so a crash on mod load or on the first sky frame fails here.
       - name: Start the client, open a single-player world, then quit
         timeout-minutes: 25
         run: |
@@ -204,7 +200,6 @@ jobs:
           echo 'eula=true' > eula.txt
           printf '%s\n' 'level-type=minecraft\:flat' 'online-mode=false' 'difficulty=easy' > server.properties
           printf '%s\n' '-Xmx3G' '-Dmixin.debug.verify=true' '-Dmixin.debug.export=true' >> user_jvm_args.txt
-      # The action starts the server, waits for the ready line, sends stop, fails on a mixin or crash line, and always kills leftovers.
       - name: Boot the server, then stop it
         uses: Gorpokki/minecraft-mod-actions/server-boot@9fcb3220d45d8567d17611a3f722035bf84b8096
         with:

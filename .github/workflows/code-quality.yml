@@ -36,7 +36,6 @@ jobs:
       - name: Trust the workspace for git
         if: ${{ !(startsWith(github.head_ref, 'sync/') && github.event.pull_request.head.repo.full_name == github.repository) }}
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      # Score against the merge base. The recorded baseline is used only when it is an upstream-intake snapshot on this branch, i.e. an ancestor of HEAD but not of the merge base.
       - name: Pick the base to diff from
         if: ${{ !(startsWith(github.head_ref, 'sync/') && github.event.pull_request.head.repo.full_name == github.repository) }}
         env:
