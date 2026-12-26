@@ -206,7 +206,7 @@ jobs:
           printf '%s\n' '-Xmx3G' '-Dmixin.debug.verify=true' '-Dmixin.debug.export=true' >> user_jvm_args.txt
       # The action starts the server, waits for the ready line, sends stop, fails on a mixin or crash line, and always kills leftovers.
       - name: Boot the server, then stop it
-        uses: Gorpokki/minecraft-mod-actions/server-boot@fca1c54653822990b918578721acade3c732513b # v1.1.0
+        uses: Gorpokki/minecraft-mod-actions/server-boot@9fcb3220d45d8567d17611a3f722035bf84b8096
         with:
           server-dir: server
           start-command: ./run.sh nogui
